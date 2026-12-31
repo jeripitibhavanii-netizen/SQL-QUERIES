@@ -1,0 +1,157 @@
+
+create database collegeDB;
+use collegeDB;
+create table Student(
+student_id int,
+name varchar(100),
+age int,
+mark s decimal(5,2));
+select * from Student; 
+select name,marks from Student;
+update Student set marks =95 where student_id=101;
+select * from Student;
+
+interview questions
+
+ create database CompanyDB;
+use CompanyDB;
+create table Employee(
+employee_id int primary key,
+name varchar(50),
+age int,
+salary decimal(10,2),
+dept varchar(50)
+);
+insert into Employee(employee_id,name,age,salary,dept) values
+(101,'Indu',20,50000,'HR'),
+(102,'Moni',27,30000,'IT'),
+(103,'Loki',28,31000,'Marketing'),
+(104,'Lavanya',35,37000,'Finance'),
+(105,'Sravani',40,35000,'Marketing');
+
+update Employee set salary=40000 where employee_id=103;
+alter table Employee add email varchar(100);
+delete from Employee where employee_id=105;
+select * from Employee;
+
+
+
+relationships in sql:
+
+create  table Person( 
+person_id int primary key,
+ name varchar(50)
+);
+ create table Passport (
+passport_id int primary key,
+passport_name varchar(50),
+person_id int unique,
+foreign key (person_id)
+REFERENCES Person(person_id)
+ );
+insert into Person values
+(1, 'siri'),
+ (2, 'bhavvi');
+
+ insert into Passport values
+ (101,'IND12345',1),
+(102,'IND6789',2);
+select * from Passport;
+
+
+
+create  table Person( 
+person_id int primary key,
+name varchar(50)
+);
+create table Passport (
+passport_id int primary key,
+passport_name varchar(50),
+person_id int unique,
+foreign key (person_id)
+REFERENCES Person(person_id)
+);
+insert into Person values
+(1, 'siri'),
+(2, 'bhavvi');
+
+insert into Passport values
+(101,'IND12345',1),
+(102,'IND6789',2);
+
+
+create database companyDB2;
+use companyDB2;
+create table Department(
+dept_id int primary key,
+dept_name varchar(50), 
+location varchar(50));
+
+insert into Department values
+(1,'TI','Bangalore'),
+(2,'HR','Hydarabadh'),
+(3,'Finance','Chennai'),
+(4,'Sales','Delhi');
+
+create  table Employee (
+emp_id int primary key,
+emp_name varchar(50),
+salary decimal(10,2),
+age Int,
+dept_id int,
+manager_id int,
+city varchar(50),
+foreign key(dept_id) references Department(dept_id));
+
+insert into Employee values
+(101,'Siri', 60000,25,1,Null,'Bangalore'),
+(102,'Priya',75000,28,1,101,'Bangalore'),
+(103,'srini',45000,24,2,101,'Hydarabadh'),
+(104,'lucky',90000,30,3,Null,'Chennai'),
+(105,'laxmi',55000,29,2,101,'Hydarabadh'),
+(106,'Bhavvi',80000,26,3,101,'chennai'),
+(107,'cherry',40000,22,4,null,'Mumbai'),
+(108,'sindu',95000,32,1,102,'Bangalore'),
+(109,'indu',82000,21,4,null,'Delhi'),
+(110,'laddu',94000,35,4	,109,'Delhi');
+select * from Employee;
+select dept_id, count(*) as total_employess from Employee group by dept_id having count(*) > 2;
+select dept_id, count(*) as total_employees from Employee group by dept_id;
+select  * from Employee order by salary desc;
+select distinct city from employee;
+select emp_name, salary,
+case when salary >= 80000 then "high salary"
+when salary >= 50000 then "medium salary"
+else "low salary" end as salary_category from Employee;
+-- select emp_name, salary
+-- from Employee
+-- order by salary desc
+-- limit 3;
+-- select 
+-- count(*) as total_employees,
+-- sum(salary) as total_salary,
+-- avg(salary) as average_salary,
+-- min(salary) as lowest_salary,
+-- max(salary) as highest_salary
+-- from Employee;
+
+-- select
+-- emp_name,
+-- salary,
+-- rank() over (order by salary desc) as salary_rank from Employee;
+-- select
+-- emp_name,
+-- dept_id,
+-- salary,
+-- rank() over (
+-- partition by salary desc
+-- )
+-- as dept_rank
+-- from Employee;
+select 
+e.emp_id,
+e.emp_name,
+d.dept_name
+from  Employee e
+inner join Department d
+on e.dept_id=d.dept_id;
